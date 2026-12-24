@@ -10,3 +10,4 @@ serve.mjs
 package.json
 .claude
 .gitignore
+docs
