@@ -79,6 +79,10 @@ Built: all three worlds, see-through gates, flight, drift, boost, dive, tuck, ro
 Stand-ins until the Meshy models arrive: rider, broom, Biscuit, enemies, wyrm.
 Not built yet: loading GLB models, landmarks from WORLD_MODELS.md, ghost of your best run, online leaderboard.
 
+## Online
+- Play: https://broom-drift.vercel.app
+- Every push to `main` goes live by itself. `.vercelignore` keeps the notes, tests, pictures and old versions off the site.
+
 ## Run it
 - `npm run dev`, then open http://localhost:5180
 - `npm run phone` also opens it to your own Wi-Fi and prints the address.
