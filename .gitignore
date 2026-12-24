@@ -1,0 +1,4 @@
+film/out/
+out/
+.DS_Store
+node_modules/

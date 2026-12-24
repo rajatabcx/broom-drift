@@ -1,0 +1,8 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { judge, mistake, distance, reset } from './leviosa.js';
+test('the right word lifts off', () => { for (const s of ['leviosa', 'LEVIOSA', ' Leviosa! ', 'Wingardium Leviosa', 'levi osa']) assert.equal(judge(s).ok, true, s); });
+test('typed near misses are refused and named', () => { const k = { leviosaa: 'extra', levosa: 'missing', leviosar: 'extra', leviosq: 'wrong', leivosa: 'swap', levioso: 'wrong' }; for (const s in k) { const r = judge(s); assert.equal(r.ok, false, s); assert.equal(r.kind, k[s], s); assert.ok(r.line.length > 10); } });
+test('voice accepts how it sounds, not another spell', () => { for (const s of ['levi osa', 'Leviosa', 'levy osa', 'laviosa', 'levee oh sa', 'wingardium leviosa']) assert.equal(judge(s, { voice: true }).ok, true, s); for (const s of ['levioso', 'lumos', 'hello', 'elevator', '', 'pizza']) assert.equal(judge(s, { voice: true }).ok, false, s); });
+test('other answers get their own roast', () => { const k = { '': 'empty', '12345': 'digits', lumos: 'other', wingardium: 'half', 'please fly': 'polite', fly: 'fly', help: 'help', xy: 'short', banana: 'any', 'i really do not know what to say here': 'long' }; for (const s in k) assert.equal(judge(s).kind, k[s], s); assert.equal(judge('banana', { last: 'banana' }).kind, 'same'); });
+test('no roast repeats before its group runs out', () => { reset(); const s = new Set(Array.from({ length: 6 }, () => judge('banana').line)); assert.equal(s.size, 6); });
+test('helpers', () => { assert.equal(distance('leivosa', 'leviosa'), 1); assert.deepEqual(mistake('leviosaa').type, 'extra'); });

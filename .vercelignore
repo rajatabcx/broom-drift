@@ -1,0 +1,12 @@
+# only the game itself goes online
+archive
+assets
+film
+out
+test
+tools
+*.md
+serve.mjs
+package.json
+.claude
+.gitignore

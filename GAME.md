@@ -1,0 +1,87 @@
+# Broom Drift
+
+Lift off, drift through drawn worlds. Web game, desktop and phone.
+
+## Loop
+1. **Play.** One button, and she lifts off.
+2. **Fly low to charge.** The boost bar fills only when you are close to the ground or water: about 4 seconds at grass height, much slower at 5 m, nothing up high. Boosting with Space is free below about 7 m: the bar holds still, even when empty. Above that it drains.
+3. **Slide the corners.** Turn hard while low and her tail swings out by itself, turning far tighter than up high. Pink hoops sit half sunk at every sharp corner. Sliding through one is a Perfect corner. Clean flying, low flying and slides raise the pace.
+4. **Fight.** Four elements, two buttons, and every world has a weakness.
+5. **Beat the boss, open the gate.** The gate is a portal into the next world.
+
+## Worlds
+| | World | Look | Creatures | Boss |
+|---|---|---|---|---|
+| 1 | The Painted Meadow | gouache patches, warm sun, thin ink lines | thorn balloon, bumble | Old Bramble |
+| 2 | Shadow Valley | everything black against amber haze, you included | kite ninja, dusk bats in threes | The Great Crow |
+| 3 | The Red Ink | black, bone white, one red, dry brush sky, huge moon | ink blot, ink moth | The Ink Wyrm |
+
+## Rules set by Rajat (src/rules.js, tested)
+- Worlds only go forward, in a circle: 1, 2, 3, 1. Never back.
+- A gate can be entered from either side. It is a true portal: the next world is really there behind the hole, and you are in it the moment you cross. No morphing.
+- Hits an enemy takes: 1 in the first world, one more after every gate. World 1 on lap 2 takes 4. Counted in plain hits of a normal element: the strong one needs half as many, the weak one twice as many.
+- Every world has a boss from the very first lap. Its gate is sealed, solid, with a keyhole, until the boss falls. That is how you know a world is cleared. If the fight carries you more than 1.5 km from the gate, a new one opens ahead.
+- Hearts are never given. One falls from each boss, and three are hidden per world, 300 m or more off the road: over water, on top of a rock, behind a rock. They are not on the mini map. A full row of hearts leaves them where they are.
+- Hoops vanish as you fly through. Every stretch of road is laid out at random.
+- Danger is shown, never handled: mini map, an arrow after a hit, and the cat calling the side.
+
+No comic-book world (Rajat's call). Flat poster look is a maybe for later.
+
+## Controls
+Browser first. On phones the game asks for landscape; phone polish comes later.
+
+| | Desktop | Phone |
+|---|---|---|
+| Steer | point the mouse. A D lean harder. Arrows steer without a mouse, down climbs | left joystick |
+| Speed | W faster, S slower | builds by itself |
+| Slide | turn hard while low, no button | same |
+| Boost | hold Space (Shift works too) | BOOST |
+| Tuck, flip | hold C, tap C | TUCK |
+| Barrel roll | Q E, or hold a full turn | hold the stick over, or swipe right side |
+| Attack | left click or Enter | CAST |
+| Shield | right click or F | WARD |
+| Element | only 1 2 3 4 | element buttons |
+| How to fight | Tab | Pause, How to fight |
+
+## Fighting (src/moves.js, src/combo.js)
+Two buttons. Left click attacks, right click shields (can be swapped in the pause screen).
+| Do | Get |
+|---|---|
+| tap attack | quick shot, 1 hit |
+| hold attack | big shot, 3 hits and a splash |
+| tap defend just before a hit | throws it back |
+| hold defend | shield, until it runs out |
+| hold both, let go | big move, about 4 hits to everything near, costs shield |
+
+Weaknesses (src/rules.js):
+| World | Made of | Double | Half |
+|---|---|---|---|
+| 1 Meadow | plants | fire | water |
+| 2 Shadow Valley | rock | water | rock |
+| 3 Red Ink | wet ink | wind | fire |
+
+Change element between two attacks and they mix: the damage is the average of the two, and it always splashes. Rock is not the best anywhere yet: it is waiting for a fourth world.
+The old 65-move version is kept in archive/.
+
+## Feel (src/surface.js)
+Close to water: curling walls of water, foam wake, plume, skips. Close to land: flattened grass, petals, dust. Speed lines lie on the ground. Clouds can be flown through. Past 350 km/h: vapour ring and a boom.
+In the air (src/life.js): bird flocks that scatter, and pink signs that show which way a corner turns.
+Signs, never help: nothing lifts you, steers you or climbs hills for you. The player controls everything.
+
+## What makes it better
+- Fly low to charge the boost, turn hard while low to slide.
+- Near misses: skimming ground, water or rock pays speed.
+- Biscuit rides on the handle in front and turns round to comment.
+- Slow motion for a beat on a perfect gate or a fusion.
+
+## Where it stands (25 December 2026)
+Built: all three worlds, see-through gates, flight, drift, boost, dive, tuck, rolls, somersault, weaknesses, tap, hold and big moves, shield and counter, pace, drift corners, water and ground reactions, six creatures, three bosses, mini map, sound and music, touch controls.
+Stand-ins until the Meshy models arrive: rider, broom, Biscuit, enemies, wyrm.
+Not built yet: loading GLB models, landmarks from WORLD_MODELS.md, ghost of your best run, online leaderboard.
+
+## Run it
+- `npm run dev`, then open http://localhost:5180
+- `npm run phone` also opens it to your own Wi-Fi and prints the address.
+- `npm test` checks the flight physics, combos, rules and mini map. `tools/bot.js` flies the game by itself to look for crashes.
+
+The older drift on Space (hold to slide, let go for a kick) is kept in archive/drift-on-space/.

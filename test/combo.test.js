@@ -1,0 +1,6 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { Mix, attack } from '../src/combo.js'; import { MOVES, EL } from '../src/moves.js'; import { CHART, power, mixed } from '../src/rules.js';
+test('a short press is a tap, a long one is a hold', () => { assert.equal(attack(.1), 'tap'); assert.equal(attack(.5), 'hold'); });
+test('changing element between two attacks mixes them, waiting does not', () => { const m = new Mix(); assert.equal(m.push(2, 0), null); assert.equal(m.push(3, .5), 2); assert.equal(m.push(3, .8), null); assert.equal(m.push(0, 5), null); });
+test('every element has one tap, one hold, one big move and one shield', () => { assert.equal(MOVES.length, 4); for (const m of MOVES) assert.deepEqual(Object.keys(m).sort(), ['both', 'hold', 'tap', 'ward']); });
+test('each world has its own weakness, and one element that does little', () => { assert.equal(new Set(CHART.map(c => c.strong)).size, 3); for (const c of CHART) assert.notEqual(c.strong, c.weak); assert.deepEqual(CHART.map(c => EL[c.strong].n), ['Fire', 'Water', 'Wind']); });
+test('rock with water in the rock world lands between the two', () => { const rock = power(1, 2), water = power(1, 3), mix = mixed(1, 2, 3); assert.ok(rock < mix && mix < water, `${rock} ${mix} ${water}`); assert.equal(mixed(1, 3, 2), mix); });

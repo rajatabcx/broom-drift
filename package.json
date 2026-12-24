@@ -1,0 +1,10 @@
+{
+  "name": "broom-drift",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "phone": "node serve.mjs --lan",
+    "test": "node --test"
+  }
+}
