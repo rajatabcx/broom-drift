@@ -29,27 +29,27 @@ The gates are real portals. The next world is already there behind the hole, and
 
 ## The bosses
 
-| Old Bramble | The Great Crow | The Ink Wyrm |
+| Balor | Morrigan | Ouroboros |
 |:---:|:---:|:---:|
-| <img src="docs/boss-bramble.jpg" alt="A purple thorn ball with one eye and long roots"> | <img src="docs/boss-crow.jpg" alt="A giant crow in front of a pale sun, with bats"> | <img src="docs/boss-wyrm.jpg" alt="A long black ink serpent arching over cracked ground"> |
+| <img src="docs/boss-bramble.jpg" alt="Balor, a purple thorn monster with one huge eye, standing on long tentacles while stones hang in the air"> | <img src="docs/boss-crow.jpg" alt="Morrigan, a giant lean black crow with folded wings in front of a low sun"> | <img src="docs/boss-wyrm.jpg" alt="Ouroboros, a black and white serpent rearing out of a red sea under a huge moon"> |
 
-Each boss has three lives and one power:
+The first time you fly past one, time stops. The camera circles it, its name lands, and you are back in the very same moment. Each boss has three lives and one power:
 
-- **Old Bramble** sends roots bursting out of the ground in front of you. Red lines show where, so swerve.
-- **The Great Crow** puts the light out. Watch for its eyes, then roll or shield.
-- **The Ink Wyrm** breathes in and drags you toward its mouth. Turn and boost away.
+- **Balor** sends roots bursting out of the ground in front of you. Red lines show where, so swerve.
+- **Morrigan** puts the light out. Watch for its eyes, then roll or shield.
+- **Ouroboros** breathes in and drags you toward its mouth. Turn and boost away.
 
 After its power a boss is worn out for a few seconds. That is your moment: hits count double.
 
 Take one of its lives and the whole picture snaps to black and white for an instant:
 
-<img src="docs/impact.jpg" alt="An impact frame: Old Bramble as a black cut-out on white, with black lines rushing in from every side">
+<img src="docs/impact.jpg" alt="An impact frame: Balor as a black cut-out on white, with black lines rushing in from every side">
 
 After the third world you come back to the first, and everything is tougher.
 
 ## How to play
 
-<img src="docs/play.jpg" alt="Old Bramble sends thorny roots bursting out of the ground, with red lines showing where the next ones will come">
+<img src="docs/play.jpg" alt="Balor sends thorny roots bursting out of the ground, with red lines showing where the next ones will come">
 
 - **Stay low.** Flying close to the ground or water fills your boost, and boosting down there is free. Up high, boosting drains the bar.
 - **Turn hard while low** and the broom slides round the corner by itself.
@@ -79,7 +79,7 @@ After the third world you come back to the first, and everything is tougher.
 Plain HTML, CSS and JavaScript with [three.js](https://threejs.org). No framework and no build step: the browser runs the files as they are written.
 
 - **No art files.** Every hill, creature, cloud and brush stroke is made by code and drawn by custom shaders. The pictures on this page are straight from the game.
-- **Only the music is a recording.** Five songs, made with [Suno](https://suno.com). Every other sound is synthesised in the browser.
+- **Only the music is a recording.** The songs are made with [Suno](https://suno.com). Every other sound is synthesised in the browser.
 - **Three looks, one engine.** Gouache, silhouette and ink come from the same drawing shader, with wobbly ink lines added on top.
 - **Tested rules.** Flight, combos, world rules and the mini map are plain functions with their own tests.
 
@@ -88,7 +88,8 @@ Plain HTML, CSS and JavaScript with [three.js](https://threejs.org). No framewor
 | `src/flight.js` | how the broom flies |
 | `src/worlds.js`, `src/scene.js` | the three worlds, the gates and the drawing |
 | `src/beasts.js`, `src/spells.js` | creatures and spells |
-| `src/bosses.js`, `src/entrance.js` | the bosses' powers, and how they walk on |
+| `src/bosses.js`, `src/entrance.js` | the bosses' powers, and how you meet them |
+| `src/limbs.js` | wings and tentacles |
 | `src/foliage.js` | grass and leaves, moved by one wind |
 | `src/rules.js` | who is weak to what, and how it gets harder |
 | `src/rider.js` | Wren, the broom and Biscuit |

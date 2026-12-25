@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pick Biscuit's voice</title>
+<style>
+:root{--ink:#1c1420;--paper:#fff4dc;--hot:#d9482b;--gold:#f0b440;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0}body{min-height:100vh;background:#e9dcb8;color:var(--ink);font:500 17px/1.4 var(--serif);padding:28px clamp(16px,4vw,48px) 40px}
+main{max-width:980px;margin:0 auto}h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+#say{display:flex;align-items:center;gap:14px;margin:20px 0 14px;padding:12px 20px 12px 12px;background:var(--paper);border:3px solid var(--ink);border-radius:16px 11px 18px 9px;box-shadow:4px 5px 0 var(--ink);min-height:92px}#say svg{width:74px;flex:none}#say p{font-size:21px;font-weight:600;text-wrap:balance}#say .open{opacity:0}#say.talk .open{animation:yap .19s steps(2) infinite}@keyframes yap{50%{opacity:1}}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:20px}select{font:inherit;color:inherit;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:9px 10px;max-width:100%;min-width:0;flex:1 1 320px}label{display:flex;gap:9px;align-items:center;cursor:pointer;padding:8px 0}input{width:20px;height:20px;accent-color:var(--hot)}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}li button{width:100%;height:100%;text-align:left;font:inherit;color:inherit;background:var(--paper);border:2px solid var(--ink);border-radius:12px 8px 13px 7px;padding:13px 15px 14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-content:start}li button:hover{background:#fffaf0}li button.on{background:var(--gold)}li b{font-size:19px;line-height:1.2}li i{font-style:normal;font-weight:700;font-size:25px;line-height:1;grid-row:span 2;min-width:1.25em;font-variant-numeric:tabular-nums;color:var(--hot)}li button.on i{color:var(--ink)}li span{font-size:15.5px;line-height:1.35}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}@media (prefers-reduced-motion:reduce){#say.talk .open{animation:none}}
+</style>
+<main><h1>Pick Biscuit's voice</h1>
+<div id="say"><p></p></div>
+<div class="row"><select id="line" aria-label="Which line he says"></select><label><input type="checkbox" id="game"> With music and wind, as in the game</label></div>
+<ol id="list"></ol></main>
+<script type="module">
+import { VOICES, play } from './voices.js'; import { FLIGHT } from '/src/lines.js';
+const $ = s => document.querySelector(s), say = $('#say'), sel = $('#line'); let C, bed, on = 0, stop = 0;
+const page = new DOMParser().parseFromString(await (await fetch('/')).text(), 'text/html'); say.prepend(document.importNode(page.querySelector('#face'), true));
+let n = 0; for (const k in FLIGHT) for (const s of FLIGHT[k]) { const o = document.createElement('option'); o.value = s; o.textContent = `${++n}. ${s}`; sel.append(o); } sel.value = 'Leaves. In my tail. I hate it.'; const show = () => { $('#say p').textContent = sel.value; }; show();
+const wake = () => { if (!C) { C = new AudioContext(); bed = C.createGain(); bed.gain.value = 0; bed.connect(C.destination); } C.resume(); };
+let loaded = false; async function game(v) { wake(); if (v && !loaded) { loaded = true; const s = C.createBufferSource(); s.buffer = await C.decodeAudioData(await (await fetch('/music/loops/world-1-background.mp3')).arrayBuffer()); s.loop = true; s.loopStart = 4.72; s.loopEnd = 90.07; const g = C.createGain(); g.gain.value = .4; s.connect(g); g.connect(bed); s.start(); const w = C.createBufferSource(), b = C.createBuffer(1, C.sampleRate * 2, C.sampleRate), d = b.getChannelData(0); let q = 0; for (let i = 0; i < d.length; i++) { const x = Math.random() * 2 - 1; q = q * .97 + x * .03; d[i] = x * .5 + q * 4; } w.buffer = b; w.loop = true; const f = C.createBiquadFilter(), h = C.createGain(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6; h.gain.value = .09; w.connect(f); f.connect(h); h.connect(bed); w.start(); } bed.gain.setTargetAtTime(v ? 1 : 0, C.currentTime, .15); }
+$('#game').onchange = e => game(e.target.checked);
+function go(i) { wake(); on = i; [...$('#list').children].forEach((l, j) => l.firstChild.classList.toggle('on', j === i)); const g = C.createGain(); g.gain.value = .8; g.connect(C.destination); const L = play(C, g, i, sel.value); say.classList.add('talk'); clearTimeout(stop); stop = setTimeout(() => say.classList.remove('talk'), L * 1000); }
+VOICES.forEach((v, i) => { const l = document.createElement('li'), b = document.createElement('button'); b.innerHTML = `<i>${i + 1}</i><b></b><span></span>`; b.children[1].textContent = v.n; b.children[2].textContent = v.d; b.onclick = () => go(i); l.append(b); $('#list').append(l); });
+sel.onchange = () => { show(); go(on); };
+</script></html>

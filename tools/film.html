@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Filming</title><style>body{margin:0;background:#140e14;color:#fff4dc;font:18px Georgia,serif}p{margin:0;padding:14px}iframe{border:0;display:block;transform-origin:0 0}</style>
+<p id="s">Click here once, then it films by itself.</p><iframe id="g" src="/" width="1280" height="720" allow="autoplay"></iframe>
+<script>
+// Films the boss meetings at a fixed size, whatever the window does. See clip.js. ?to=http://localhost:5199
+const s = document.querySelector('#s'), W = document.querySelector('#g').contentWindow; document.querySelector('#g').style.pointerEvents = 'none';
+addEventListener('pointerdown', async () => { if (window.going) return; window.going = true; s.textContent = 'Filming. Please leave this tab alone for a minute or two.'; try { const F = document.querySelector('#g').contentWindow, c = await F.eval("import('/tools/clip.js?' + Date.now())"); window.done = await c.clip(F.broom, [0, 1, 2], new URLSearchParams(location.search).get('to')); s.textContent = 'Done.'; } catch (e) { window.done = 'ERR ' + e.stack; s.textContent = window.done; } });
+</script>

@@ -12,9 +12,9 @@ Lift off, drift through drawn worlds. Web game, desktop and phone.
 ## Worlds
 | | World | Look | Creatures | Boss |
 |---|---|---|---|---|
-| 1 | The Painted Meadow | gouache patches, warm sun, thin ink lines | thorn balloon, bumble | Old Bramble |
-| 2 | Shadow Valley | everything black against amber haze, you included | kite ninja, dusk bats in threes | The Great Crow |
-| 3 | The Red Ink | black, bone white, one red, dry brush sky, huge moon | ink blot, ink moth | The Ink Wyrm |
+| 1 | The Painted Meadow | gouache patches, warm sun, thin ink lines | thorn balloon, bumble | Balor |
+| 2 | Shadow Valley | everything black against amber haze, you included | kite ninja, dusk bats in threes | Morrigan |
+| 3 | The Red Ink | black, bone white, one red, dry brush sky, huge moon | ink blot, ink moth | Ouroboros |
 
 ## Rules set by Rajat (src/rules.js, tested)
 - Worlds only go forward, in a circle: 1, 2, 3, 1. Never back.
@@ -61,9 +61,9 @@ Three lives each, 40 plain hits a life in world 1 and 4 more after every gate. O
 
 | Boss | Power | How to survive | Extra |
 |---|---|---|---|
-| Old Bramble | Roots burst out of the ground on the line you are flying. Red lines show where, 1.2 s before | swerve | from the second life they come in pairs |
-| The Great Crow | Nightfall. The light goes out, it leaves the mini map, and only its eyes show before it dives | roll, or swerve late | tap the shield as it hits and it is stunned for 7.5 s |
-| The Ink Wyrm | The big breath pulls you into its mouth | fly away and boost | a big shot makes it choke for 7.5 s |
+| Balor | Roots burst out of the ground on the line you are flying. Red lines show where, 1.2 s before | swerve | from the second life they come in pairs |
+| Morrigan | Nightfall. The light goes out, it leaves the mini map, and only its eyes show before it dives | roll, or swerve late | tap the shield as it hits and it is stunned for 7.5 s |
+| Ouroboros | The big breath pulls you into its mouth | fly away and boost | a big shot makes it choke for 7.5 s |
 
 Small creatures back off while a boss uses its power. `tools/duel.js` fights bosses the way a person might, for tuning.
 
@@ -110,7 +110,8 @@ The older drift on Space (hold to slide, let go for a kick) is kept in archive/d
 
 ## Entrances, impact frames, music
 
-- **Entrances** (`src/entrance.js`): when you come near the gate the camera leaves you for 4.6 seconds. Hide, show, roar, name. Nothing can hurt you meanwhile. Click, Space, Enter or Escape skips it after the first second.
+- **Meeting a boss** (`src/entrance.js`): it stands by the last straight before the gate, on a spot she can see clearly, and watches her come. From 430 m the music goes dull and Biscuit gets nervous. The first time it is close and in the picture, time stops: the camera leaves her shoulder, goes once all the way round the boss, it roars on an impact frame, its name lands, and the camera is back in the same moment. 5.6 seconds. Only the name is shown, never what it can do (that is in the Tab page). Click, Space, Enter or Escape skips it. Hitting it from far away starts it too. For people who ask for less motion there is no camera move, only the name.
+- **Bodies** (`src/limbs.js`, `src/beasts.js`): Morrigan's wings are three bones on springs with 37 feathers each. Only the shoulder is driven; the rest follows, folds on the way up and tucks in a dive. She is drawn out long from beak to tail like a spear (`LONG`), and in a dive the wings lie flat back so she becomes an arrow. Her torso is sculpted as one smooth piece from a list of muscles. She is built like a long-distance runner: deep narrow chest, small waist, long tight muscle (`BUILD`; the strong, oiled one is kept as build 1). She stays black, with no pattern: only light shows the muscle. Balor's tentacles keep their own shape and lean the opposite way to where he moves, the tips a little later than the roots. No other physics.
+- To look at it: `tools/demo.html` flies to each boss by itself. `tools/meetcheck.js` measures it: in view, back where it began, no jumps, never underground.
 - **Impact frames** (`IMPACT` in `src/main.js`, drawn at the end of `finM` in `src/scene.js`): the roar, every life a boss loses, its defeat, and a very short one when a boss hits you. Small creatures never cause one. At most three pictures in a set and never two sets within a second, so it does not strobe. They are off for people who ask their computer for less motion.
-- **Music** (`SONG`, `THEME`, `FIGHT` in `src/audio.js`): each file plays its opening once, then goes round between two matching points. A boss's song starts with its entrance and speeds up 3% for every life it loses. It sounds muffled in the crow's dark, and stops dead on an impact frame. If a song cannot load, the old coded band plays.
-- **Still missing:** a song for The Great Crow. It borrows Old Bramble's. Cut a loop, save it as `music/loops/boss2.mp3`, add its two points to `SONG`, and put it second in `FIGHT`.
+- **Music** (`SONG`, `THEME`, `FIGHT` in `src/audio.js`): each file plays its opening once, then goes round between two matching points. From world to world one song fades out while the next fades in, both at once over 5 seconds, so there is never a silent moment. A boss's song starts on its roar and speeds up 3% for every life it loses. It sounds muffled in the crow's dark, and stops dead on an impact frame. If a song is missing, the built-in band plays. Six songs: a background and a boss song for each world. The files as they came from Suno stay in `music/` on this computer; the game plays the cut ones in `music/loops`.
