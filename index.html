@@ -5,16 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
 <meta name="theme-color" content="#1c1420">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Broom Drift</title>
-<meta name="description" content="Drift a broom through three hand-drawn worlds, with a grumpy cat on the handle.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 26 20 10' stroke='%235b2f5e' stroke-width='3.5' stroke-linecap='round'/><path d='m17 9 6 6 6-9z' fill='%23dfa032'/></svg>">
+<title>Broom Drift: a free broom-flying game in your browser</title>
+<meta name="description" content="Fly a broom through three hand-drawn worlds, beat the bosses and break open the gates. Free, nothing to install, with one very grumpy cat.">
+<link rel="canonical" href="https://broom-drift.vercel.app/">
+<meta name="application-name" content="Broom Drift">
+<meta name="apple-mobile-web-app-title" content="Broom Drift">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Broom Drift">
+<meta property="og:title" content="Broom Drift: a free broom-flying game in your browser">
+<meta property="og:description" content="Fly a broom through three hand-drawn worlds, beat the bosses and break open the gates. Free, nothing to install, with one very grumpy cat.">
+<meta property="og:url" content="https://broom-drift.vercel.app/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://broom-drift.vercel.app/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wren, a young witch, flies a broom with a grumpy cat on the handle, across a green meadow, an amber valley and a red ink world">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Broom Drift: a free broom-flying game in your browser">
+<meta name="twitter:description" content="Fly a broom through three hand-drawn worlds, beat the bosses and break open the gates. Free, nothing to install, with one very grumpy cat.">
+<meta name="twitter:image" content="https://broom-drift.vercel.app/preview.jpg">
+<meta name="twitter:image:alt" content="Wren, a young witch, flies a broom with a grumpy cat on the handle, across a green meadow, an amber valley and a red ink world">
+<link rel="icon" href="icons/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Broom Drift","url":"https://broom-drift.vercel.app/","description":"Fly a broom through three hand-drawn worlds, beat the bosses and break open the gates. Free, nothing to install, with one very grumpy cat.","image":"https://broom-drift.vercel.app/preview.jpg","genre":["Action","Flying"],"gamePlatform":"Web browser","operatingSystem":"Any","applicationCategory":"Game","playMode":"SinglePlayer","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-world="0" data-mode="load">
 <canvas id="c"></canvas>
 
 <section id="title">
-  <svg id="logo" viewBox="0 0 560 250" role="img" aria-label="Broom Drift">
+  <h1 class="heard">Broom Drift</h1>
+  <svg id="logo" viewBox="0 0 560 250" aria-hidden="true">
     <defs>
       <g id="w1" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14 12 12 96M14 12C54 8 56 50 16 50 64 50 62 100 12 96"/><path d="M92 12 90 98M92 12C136 6 136 54 94 54M106 54 136 98"/>
@@ -31,7 +55,6 @@
   </svg>
   <button id="play" type="button"><span>Play</span></button>
   <button id="fresh" type="button" hidden>New game</button>
-  <p id="muted"><kbd>M</kbd> <span>turns the sound off</span></p>
 </section>
 
 <aside id="roast" aria-live="polite"><svg viewBox="0 0 100 84" id="face"><path d="M14 6 34 24H66L86 6 90 40C92 66 76 78 50 78S8 66 10 40Z" fill="#6b6879" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M19 15 30 26 20 32ZM81 15 70 26 80 32Z" fill="#c9787a"/><path d="M4 48 14 47M2 58 14 54M96 48 86 47M98 58 86 54" stroke="var(--ink)" stroke-width="2.500" stroke-linecap="round"/><path d="M50 50C38 48 26 56 32 68 40 78 60 78 68 68 74 56 62 48 50 50Z" fill="#e3dccf"/><ellipse cx="33" cy="42" rx="11" ry="9" fill="#f2b630" stroke="var(--ink)" stroke-width="3"/><ellipse cx="67" cy="42" rx="11" ry="9" fill="#f2b630" stroke="var(--ink)" stroke-width="3"/><ellipse cx="34" cy="44" rx="3" ry="6" fill="#1a1418"/><ellipse cx="66" cy="44" rx="3" ry="6" fill="#1a1418"/><path d="M19 34 46 41V32L22 27ZM81 34 54 41V32L78 27Z" fill="#6b6879"/><path d="M20 34 45 41M80 34 55 41" stroke="var(--ink)" stroke-width="4.500" stroke-linecap="round"/><path d="M45 52H55L50 58Z" fill="#c9787a" stroke="var(--ink)" stroke-width="2.500" stroke-linejoin="round"/><g id="mouth"><path d="M36 70C40 62 47 62 50 65 53 62 60 62 64 70" fill="none" stroke="var(--ink)" stroke-width="3.500" stroke-linecap="round"/><path class="open" d="M38 66C44 60 56 60 62 66 60 80 40 80 38 66Z" fill="#4a1220" stroke="var(--ink)" stroke-width="3.500"/></g></svg><p></p></aside>
@@ -64,7 +87,7 @@
 <div id="turn"><svg viewBox="0 0 100 100"><rect x="30" y="10" width="40" height="72" rx="7"/><path d="M14 62A42 42 0 0 0 50 94M50 94 40 86M50 94 41 101"/></svg><p>Turn your phone sideways to fly</p></div>
 <div id="veil" class="off"></div>
 <div id="load">Wetting the ink</div>
-<noscript>Broom Drift needs JavaScript.</noscript>
+<noscript><p>Broom Drift is a free flying game for the browser. Fly a broom through three hand-drawn worlds, beat the bosses and break open the gates. Free, nothing to install, with one very grumpy cat. It needs JavaScript to run.</p></noscript>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

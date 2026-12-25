@@ -1,0 +1,33 @@
+{
+  "name": "Broom Drift",
+  "short_name": "Broom Drift",
+  "description": "Fly a broom through three hand-drawn worlds, beat the bosses and break open the gates. Free, nothing to install, with one very grumpy cat.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1c1420",
+  "theme_color": "#1c1420",
+  "lang": "en",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

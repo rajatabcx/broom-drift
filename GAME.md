@@ -94,6 +94,7 @@ Stand-ins until the Meshy models arrive: rider, broom, Biscuit, enemies, wyrm.
 Not built yet: loading GLB models, landmarks from WORLD_MODELS.md, ghost of your best run, online leaderboard.
 
 ## Online
+- **Name, description and preview image** are in the head of `index.html`. The image people see when the link is shared is `preview.jpg` (1200 x 630), made from the game by `tools/preview-image.js`, and so are the icons in `icons/`. `robots.txt` and `sitemap.xml` are for search engines. If the address ever changes, it is written in all three.
 - Play: https://broom-drift.vercel.app
 - Every push to `main` goes live by itself. `.vercelignore` keeps the notes, tests, pictures and old versions off the site.
 
@@ -129,4 +130,4 @@ The older drift on Space (hold to slide, let go for a kick) is kept in archive/d
 ## Take-off and the start page
 
 - **Take-off** (`src/takeoff.js`): she ducks for 0.38 s, then a column of air slams into the ground under the broom and throws her 15 m up. The grass is pressed flat in a circle that runs outward, three rings and torn grass fly off along the ground.
-- **Start page:** the first world's song plays there, a little quieter, and simply carries on when Play is pressed. Browsers stay silent until the first click or key. M turns the sound off and on.
+- **Start page:** the first world's song plays there, a little quieter, and simply carries on when Play is pressed. Browsers stay silent until the first click or key. M turns the sound off, but the page no longer says so: Rajat did not want the line there.

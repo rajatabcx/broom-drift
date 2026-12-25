@@ -81,7 +81,6 @@ body[data-page=moves] .card { width:min(940px,100%); } #book .how { display:grid
 #intro small { position:absolute; z-index:1; right:calc(20px + var(--sar)); bottom:4vh; font-size:15px; opacity:.6; }
 body.impact #hud,body.impact #roast,body.impact #night,body.impact #els,body.impact #left,body.impact #right { visibility:hidden; }
 @media (prefers-reduced-motion:reduce) { #intro.named b { animation:none; } }
-#muted { font-size:17px; color:var(--paper); text-shadow:0 2px 0 var(--ink),0 0 10px rgba(20,12,20,.75); margin-top:-2px; } #muted kbd { font:inherit; font-weight:700; background:var(--paper); color:var(--ink); border-radius:5px; padding:1px 8px; text-shadow:none; margin-right:4px; } .touch #muted { display:none; }
 
 /* start page with a run to go back to */
 #play small { display:block; font-size:16px; font-weight:600; line-height:1.2; margin-top:1px; } #play:has(small:not(:empty)) { padding:10px 30px 13px 26px; text-align:left; }
@@ -113,3 +112,5 @@ body[data-mode=home] #panel { background:none; justify-items:end; padding-right:
 @media (max-height:560px) { #cards { gap:10px; } #cards button { gap:4px; padding-bottom:44px; } #cards button > i { gap:4px; padding:7px 0 20px; } #cards i svg:not(.sky) { width:62px !important; padding:11px !important; } #cards .floor { height:40px; } #cards b { font-size:20px; } #cards span { font-size:15px; line-height:1.2; } .card { padding:14px 16px; } #shot { float:right; width:46%; margin:0 0 0 16px; } #shot button { font-size:14px; padding:4px 9px; min-height:36px; } .card h2 { font-size:28px; } .line { font-size:16px; margin:3px 0 10px; } }
 @media (max-width:600px) and (orientation:portrait) { #cards > div { flex-direction:column; gap:12px; } #cards button { width:min(330px,88vw); translate:0; } #cards button > i { padding:8px 0 18px; } #cards i svg:not(.sky) { width:58px !important; padding:10px !important; } #cards button { padding-bottom:20px; } }
 @media (prefers-reduced-motion:reduce) { #cards button,#cards h2,body[data-mode=home] .card { animation:none; } #finale b,#finale span,#finale::before,#finale::after { transition:none; } }
+/* for search engines and screen readers: the drawn logo has no letters in it */
+#title .heard { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
