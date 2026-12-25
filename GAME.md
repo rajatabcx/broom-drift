@@ -103,3 +103,14 @@ Not built yet: loading GLB models, landmarks from WORLD_MODELS.md, ghost of your
 - `npm test` checks the flight physics, combos, rules and mini map. `tools/bot.js` flies the game by itself to look for crashes.
 
 The older drift on Space (hold to slide, let go for a kick) is kept in archive/drift-on-space/.
+
+## Grass and leaves (World 1)
+
+`src/foliage.js`. One wind (`gust`) moves over the land, and both the grass and the trees read it. Trees are thousands of flat dabs of paint over dark balls; each dab has one tone, and it steps lighter or darker as the wind drags light through the crown. Grass is drawn only near the camera and only when she flies low. The versions from before are in `archive/before-leaves`.
+
+## Entrances, impact frames, music
+
+- **Entrances** (`src/entrance.js`): when you come near the gate the camera leaves you for 4.6 seconds. Hide, show, roar, name. Nothing can hurt you meanwhile. Click, Space, Enter or Escape skips it after the first second.
+- **Impact frames** (`IMPACT` in `src/main.js`, drawn at the end of `finM` in `src/scene.js`): the roar, every life a boss loses, its defeat, and a very short one when a boss hits you. Small creatures never cause one. At most three pictures in a set and never two sets within a second, so it does not strobe. They are off for people who ask their computer for less motion.
+- **Music** (`SONG`, `THEME`, `FIGHT` in `src/audio.js`): each file plays its opening once, then goes round between two matching points. A boss's song starts with its entrance and speeds up 3% for every life it loses. It sounds muffled in the crow's dark, and stops dead on an impact frame. If a song cannot load, the old coded band plays.
+- **Still missing:** a song for The Great Crow. It borrows Old Bramble's. Cut a loop, save it as `music/loops/boss2.mp3`, add its two points to `SONG`, and put it second in `FIGHT`.

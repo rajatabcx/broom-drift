@@ -18,7 +18,7 @@ There is nothing to install. It is best on a computer with a mouse. Phones work 
 
 | The Painted Meadow | Shadow Valley | The Red Ink |
 |:---:|:---:|:---:|
-| <img src="docs/world-1.jpg" alt="Skimming a blue river past tall rocks"> | <img src="docs/world-2.jpg" alt="A black silhouette valley under an amber sky"> | <img src="docs/world-3.jpg" alt="Flying low over a red sea under a black sky"> |
+| <img src="docs/world-1.jpg" alt="Flying low over thick green grass toward a river"> | <img src="docs/world-2.jpg" alt="A black silhouette valley under an amber sky"> | <img src="docs/world-3.jpg" alt="Flying low over a red sea under a black sky"> |
 | Everything is a plant. **Fire** hits double. | Everything is rock. **Water** hits double. | Everything is wet ink. **Wind** hits double. |
 
 The gates are real portals. The next world is already there behind the hole, and you can fly in from either side.
@@ -40,6 +40,10 @@ Each boss has three lives and one power:
 - **The Ink Wyrm** breathes in and drags you toward its mouth. Turn and boost away.
 
 After its power a boss is worn out for a few seconds. That is your moment: hits count double.
+
+Take one of its lives and the whole picture snaps to black and white for an instant:
+
+<img src="docs/impact.jpg" alt="An impact frame: Old Bramble as a black cut-out on white, with black lines rushing in from every side">
 
 After the third world you come back to the first, and everything is tougher.
 
@@ -75,7 +79,7 @@ After the third world you come back to the first, and everything is tougher.
 Plain HTML, CSS and JavaScript with [three.js](https://threejs.org). No framework and no build step: the browser runs the files as they are written.
 
 - **No art files.** Every hill, creature, cloud and brush stroke is made by code and drawn by custom shaders. The pictures on this page are straight from the game.
-- **No sound files.** The music and every effect are synthesised in the browser.
+- **Only the music is a recording.** Five songs, made with [Suno](https://suno.com). Every other sound is synthesised in the browser.
 - **Three looks, one engine.** Gouache, silhouette and ink come from the same drawing shader, with wobbly ink lines added on top.
 - **Tested rules.** Flight, combos, world rules and the mini map are plain functions with their own tests.
 
@@ -84,10 +88,11 @@ Plain HTML, CSS and JavaScript with [three.js](https://threejs.org). No framewor
 | `src/flight.js` | how the broom flies |
 | `src/worlds.js`, `src/scene.js` | the three worlds, the gates and the drawing |
 | `src/beasts.js`, `src/spells.js` | creatures and spells |
-| `src/bosses.js` | the bosses' powers |
+| `src/bosses.js`, `src/entrance.js` | the bosses' powers, and how they walk on |
+| `src/foliage.js` | grass and leaves, moved by one wind |
 | `src/rules.js` | who is weak to what, and how it gets harder |
 | `src/rider.js` | Wren, the broom and Biscuit |
-| `src/audio.js` | all the sound |
+| `src/audio.js`, `music/loops` | all the sound |
 
 The full design is in [GAME.md](GAME.md).
 

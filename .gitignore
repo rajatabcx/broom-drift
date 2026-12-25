@@ -3,3 +3,5 @@ out/
 .DS_Store
 node_modules/
 .vercel
+# the songs as they came. The game plays the ones in music/loops
+/music/*.m4a
