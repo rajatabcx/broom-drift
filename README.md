@@ -33,29 +33,38 @@ The gates are real portals. The next world is already there behind the hole, and
 |:---:|:---:|:---:|
 | <img src="docs/boss-bramble.jpg" alt="A purple thorn ball with one eye and long roots"> | <img src="docs/boss-crow.jpg" alt="A giant crow in front of a pale sun, with bats"> | <img src="docs/boss-wyrm.jpg" alt="A long black ink serpent arching over cracked ground"> |
 
+Each boss has three lives and one power:
+
+- **Old Bramble** sends roots bursting out of the ground in front of you. Red lines show where, so swerve.
+- **The Great Crow** puts the light out. Watch for its eyes, then roll or shield.
+- **The Ink Wyrm** breathes in and drags you toward its mouth. Turn and boost away.
+
+After its power a boss is worn out for a few seconds. That is your moment: hits count double.
+
 After the third world you come back to the first, and everything is tougher.
 
 ## How to play
 
-<img src="docs/play.jpg" alt="The game screen, with Old Bramble, the locked gate, the elements at the top right and the mini map at the bottom right">
+<img src="docs/play.jpg" alt="Old Bramble sends thorny roots bursting out of the ground, with red lines showing where the next ones will come">
 
 - **Stay low.** Flying close to the ground or water fills your boost, and boosting down there is free. Up high, boosting drains the bar.
 - **Turn hard while low** and the broom slides round the corner by itself.
 - **Pick the right element.** The green arrow marks the one that hits double in this world. The red arrow marks the weak one.
-- **Look for hearts.** Nobody hands them out. Every boss drops one, and three are hidden in each world: over water, on top of a rock and behind a rock.
+- **Watch your magic.** You have six shots, then you run dry. Magic comes back when you stop shooting, much faster down low, so attack, dive, and come back.
+- **Look for hearts.** Nobody hands them out. Every boss drops one, and three are hidden in each world: over water, on top of a rock and behind a rock. Down to two, and the mini map shows where they beat.
 
 ### Controls
 
 | Do this | With |
 |---|---|
-| Steer | Mouse |
+| Steer | Mouse, or <kbd>←</kbd> <kbd>→</kbd> |
 | Lean harder | <kbd>A</kbd> <kbd>D</kbd> |
 | Faster, slower | <kbd>W</kbd> <kbd>S</kbd> |
 | Dive, climb | <kbd>↑</kbd> <kbd>↓</kbd> |
 | Boost | Hold <kbd>Space</kbd> |
-| Attack | Left click. Hold for a big shot |
-| Shield | Hold right click. Tap just before a hit to throw it back |
-| Big move | Hold both buttons, then let go |
+| Attack | Left click or <kbd>Enter</kbd>. Hold for a big shot |
+| Shield | Hold right click or <kbd>Shift</kbd>. Tap just before a hit to throw it back |
+| Big move | Hold attack and shield, then let go |
 | Fire, wind, rock, water | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> |
 | Barrel roll | <kbd>Q</kbd> <kbd>E</kbd> |
 | Tuck, flip | Hold <kbd>C</kbd>, tap <kbd>C</kbd> |
@@ -74,7 +83,8 @@ Plain HTML, CSS and JavaScript with [three.js](https://threejs.org). No framewor
 |---|---|
 | `src/flight.js` | how the broom flies |
 | `src/worlds.js`, `src/scene.js` | the three worlds, the gates and the drawing |
-| `src/beasts.js`, `src/spells.js` | creatures, bosses and spells |
+| `src/beasts.js`, `src/spells.js` | creatures and spells |
+| `src/bosses.js` | the bosses' powers |
 | `src/rules.js` | who is weak to what, and how it gets harder |
 | `src/rider.js` | Wren, the broom and Biscuit |
 | `src/audio.js` | all the sound |

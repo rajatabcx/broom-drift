@@ -21,8 +21,9 @@ Lift off, drift through drawn worlds. Web game, desktop and phone.
 - A gate can be entered from either side. It is a true portal: the next world is really there behind the hole, and you are in it the moment you cross. No morphing.
 - Hits an enemy takes: 1 in the first world, one more after every gate. World 1 on lap 2 takes 4. Counted in plain hits of a normal element: the strong one needs half as many, the weak one twice as many.
 - Every world has a boss from the very first lap. Its gate is sealed, solid, with a keyhole, until the boss falls. That is how you know a world is cleared. If the fight carries you more than 1.5 km from the gate, a new one opens ahead.
-- Hearts are never given. One falls from each boss, and three are hidden per world, 300 m or more off the road: over water, on top of a rock, behind a rock. They are not on the mini map. A full row of hearts leaves them where they are.
+- Hearts are never given. One falls from each boss, and three are hidden per world, 300 m or more off the road: over water, on top of a rock, behind a rock. The mini map shows a boss's heart always, a hidden one within 230 m, and all of them, beating, once you are down to two hearts. The beat quickens as you get near. A full row of hearts leaves them where they are.
 - Hoops vanish as you fly through. Every stretch of road is laid out at random.
+- On the mini map every creature has its own shape. Red ones shoot, yellow ones ram you, pale ones leave traps. A small arrow means it is well above or below you.
 - Danger is shown, never handled: mini map, an arrow after a hit, and the cat calling the side.
 
 No comic-book world (Rajat's call). Flat poster look is a maybe for later.
@@ -35,11 +36,11 @@ Browser first. On phones the game asks for landscape; phone polish comes later.
 | Steer | point the mouse. A D lean harder. Arrows steer without a mouse, down climbs | left joystick |
 | Speed | W faster, S slower | builds by itself |
 | Slide | turn hard while low, no button | same |
-| Boost | hold Space (Shift works too) | BOOST |
+| Boost | hold Space | BOOST |
 | Tuck, flip | hold C, tap C | TUCK |
 | Barrel roll | Q E, or hold a full turn | hold the stick over, or swipe right side |
 | Attack | left click or Enter | CAST |
-| Shield | right click or F | WARD |
+| Shield | right click or Shift (F works too) | WARD |
 | Element | only 1 2 3 4 | element buttons |
 | How to fight | Tab | Pause, How to fight |
 
@@ -47,11 +48,24 @@ Browser first. On phones the game asks for landscape; phone polish comes later.
 Two buttons. Left click attacks, right click shields (can be swapped in the pause screen).
 | Do | Get |
 |---|---|
-| tap attack | quick shot, 1 hit |
-| hold attack | big shot, 3 hits and a splash |
+| tap attack | quick shot, 1 hit, uses 1 magic |
+| hold attack | big shot, 3 hits and a splash, uses 2 magic |
 | tap defend just before a hit | throws it back |
 | hold defend | shield, until it runs out |
-| hold both, let go | big move, about 4 hits to everything near, costs shield |
+| hold both, let go | big move, about 4 hits to everything near, costs shield, not magic |
+
+**Magic.** Six for everything. It starts coming back .8 s after your last shot: about 4.5 s in all up high, under 2 s at grass height. So there is a time to attack and a time to dive and hide.
+
+## Bosses (src/bosses.js)
+Three lives each, 40 plain hits a life in world 1 and 4 more after every gate. One volley can never take more than one life. The rhythm is always: it fights, it warns you, it uses its power, it is worn out for 5.5 s and hits count double. Losing a life makes it furious: untouchable for 2 s, then its power straight away, and stronger.
+
+| Boss | Power | How to survive | Extra |
+|---|---|---|---|
+| Old Bramble | Roots burst out of the ground on the line you are flying. Red lines show where, 1.2 s before | swerve | from the second life they come in pairs |
+| The Great Crow | Nightfall. The light goes out, it leaves the mini map, and only its eyes show before it dives | roll, or swerve late | tap the shield as it hits and it is stunned for 7.5 s |
+| The Ink Wyrm | The big breath pulls you into its mouth | fly away and boost | a big shot makes it choke for 7.5 s |
+
+Small creatures back off while a boss uses its power. `tools/duel.js` fights bosses the way a person might, for tuning.
 
 Weaknesses (src/rules.js):
 | World | Made of | Double | Half |
