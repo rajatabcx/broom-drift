@@ -23,7 +23,7 @@ export function step(s, inp, dt, env) {
   const pT = cl((y > 0 ? y * .85 : y * 1.05) - s.tuck * (s.alt > 14 ? .34 : 0), -1.3, 1); s.pitch += (pT - s.pitch) * damp(7, dt);
   // ---- forces along the path
   // low down she rides on the ground's own power: the bar holds still, even an empty one. Up high she spends what she saved
-  const own = cl(1 - s.low / .3, 0, 1); s.boosting = !!inp.boost && (own === 0 || (s.boost > 0 && !(s.boostLock > 0))); s.free = s.boosting && own === 0; if (s.boosting && own > 0) { s.boost = Math.max(0, s.boost - 24 * own * dt); if (s.boost === 0) s.boostLock = .8; } s.boostLock = Math.max(0, (s.boostLock || 0) - dt); s.burst = Math.max(0, s.burst - dt);
+  const own = cl(1 - s.low / .3, 0, 1); s.boosting = !!inp.boost && (own === 0 || (s.boost > 0 && !(s.boostLock > 0))); s.free = s.boosting && own === 0; if (s.boosting && own > 0) { s.boost = Math.max(0, s.boost - 24 * own * (s.drain ?? 1) * dt); if (s.boost === 0) s.boostLock = .8; } s.boostLock = Math.max(0, (s.boostLock || 0) - dt); s.burst = Math.max(0, s.burst - dt);
   // the only thing that fills the bar: flying low without boosting. The lower, the faster, and faster still in a slide
   s.filling = s.boosting || s.speed < 20 ? 0 : (9 + 23 * s.low) * s.low * cl(s.speed / 50, .5, 1.5) * (s.drifting ? 1.5 : 1); s.boost = Math.min(100, s.boost + s.filling * dt);
   let sp = s.speed, ux = s.vx / sp, uy = s.vy / sp, uz = s.vz / sp; const n = nose(s); const fast = s.boosting || s.burst > 0;

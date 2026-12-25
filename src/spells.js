@@ -35,7 +35,8 @@ const dp = [], gD = new T.OctahedronGeometry(.75, 0); gD.scale(1, .22, 1); const
 const throwDart = (p, v, f) => { const o = dp.pop() || (() => { const m = new T.Mesh(gD, mD); m.frustumCulled = false; scene.add(m); return m; })(); o.visible = true; o.position.copy(p); darts.push({ o, p: o.position, v, l: 4, f }); };
 const MARK = { burn: new T.Color(.55, .18, 0), soak: new T.Color(.05, .22, .42), none: new T.Color(0, 0, 0) };
 // d is counted in plain hits; what the world is made of decides how much of it lands
-export function hurt(f, d, e, cb, e2 = null, flat = false) { if (!foes.includes(f)) return; if (f.lurk) { f.poke = true; return; } let p = flat ? 1 : mixed(world.a, e, e2);
+export const might = { k: 1 }; // how much harder everything she throws hits
+export function hurt(f, d, e, cb, e2 = null, flat = false) { if (!foes.includes(f)) return; if (f.lurk) { f.poke = true; return; } let p = flat ? 1 : mixed(world.a, e, e2); if (!flat) d *= might.k;
   if (f.boss && !flat) { if (Bo.untouchable(f)) return cb.immune(f); if (Bo.chokes(f, d)) { cb.choke(f); Bo.stagger(f, 7.5, cb); } if (f.mood === 'open') p *= 2; const low = bossFloor(f.max, f.life); if (f.life < 2 && f.hp - d * p <= low) { f.hp = low; f.hurt = 1; boom(f.p, e, 26, e2); cb.hit(f, p); return Bo.lose(f, cb); } }
   f.hp -= d * p; f.hurt = 1; if (e === 0) f.burn = 1.4; if (e === 3) f.soak = 3; if (e === 2) f.stun = Math.max(f.stun, .6); if (e === 1 && !f.boss) f.v.y += 8;
   if (f.hp <= .001) { boom(f.p, e, f.boss ? 60 : 12 + 5 * p, e2); f.body?.forEach((b, i) => i % 2 || boom(b.position, e, 12)); remove(f); if (f.boss) Bo.clear(); cb.kill(f, p); } else cb.hit(f, p); }

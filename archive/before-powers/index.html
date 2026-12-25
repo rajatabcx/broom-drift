@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
+<meta name="theme-color" content="#1c1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Broom Drift</title>
+<meta name="description" content="Drift a broom through three hand-drawn worlds, with a grumpy cat on the handle.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 26 20 10' stroke='%235b2f5e' stroke-width='3.5' stroke-linecap='round'/><path d='m17 9 6 6 6-9z' fill='%23dfa032'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-world="0" data-mode="load">
+<canvas id="c"></canvas>
+
+<section id="title">
+  <svg id="logo" viewBox="0 0 560 250" role="img" aria-label="Broom Drift">
+    <defs>
+      <g id="w1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 12 12 96M14 12C54 8 56 50 16 50 64 50 62 100 12 96"/><path d="M92 12 90 98M92 12C136 6 136 54 94 54M106 54 136 98"/>
+        <path d="M184 10C146 12 148 96 184 97 220 96 220 11 184 10Z"/><path d="M262 10C224 12 226 96 262 97 298 96 298 11 262 10Z"/><path d="M322 98 328 12 354 66 380 11 390 98"/>
+      </g>
+      <g id="w2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M126 142 124 228M124 142C184 140 184 230 124 228"/><path d="M206 142 204 230M206 142C250 136 250 184 208 184M220 184 250 230"/>
+        <path d="M322 142 320 230M322 142 364 139M322 186 354 184"/><path d="M382 143 446 138M414 142 411 230"/>
+      </g>
+    </defs>
+    <g transform="rotate(-3 280 125)"><g stroke="var(--ink)" stroke-width="25" transform="translate(4 6)"><use href="#w1"/><use href="#w2"/><path d="M285 128 283 190" stroke-linecap="round"/></g>
+    <g stroke="var(--paper)" stroke-width="14"><use href="#w1"/><use href="#w2"/></g>
+    <path d="M289 104 283 190" stroke="#8a5535" stroke-width="9" stroke-linecap="round"/><path d="M275 186 292 186 304 240 294 233 288 243 281 234 273 244 268 234 259 240Z" fill="#e0a93f" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><path d="M273 194H294" stroke="#b5432c" stroke-width="7" stroke-linecap="round"/></g>
+  </svg>
+  <button id="play" type="button">Play</button>
+  <p id="muted"><kbd>M</kbd> <span>turns the sound off</span></p>
+</section>
+
+<aside id="roast" aria-live="polite"><svg viewBox="0 0 100 84" id="face"><path d="M14 6 34 24H66L86 6 90 40C92 66 76 78 50 78S8 66 10 40Z" fill="#6b6879" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M19 15 30 26 20 32ZM81 15 70 26 80 32Z" fill="#c9787a"/><path d="M4 48 14 47M2 58 14 54M96 48 86 47M98 58 86 54" stroke="var(--ink)" stroke-width="2.500" stroke-linecap="round"/><path d="M50 50C38 48 26 56 32 68 40 78 60 78 68 68 74 56 62 48 50 50Z" fill="#e3dccf"/><ellipse cx="33" cy="42" rx="11" ry="9" fill="#f2b630" stroke="var(--ink)" stroke-width="3"/><ellipse cx="67" cy="42" rx="11" ry="9" fill="#f2b630" stroke="var(--ink)" stroke-width="3"/><ellipse cx="34" cy="44" rx="3" ry="6" fill="#1a1418"/><ellipse cx="66" cy="44" rx="3" ry="6" fill="#1a1418"/><path d="M19 34 46 41V32L22 27ZM81 34 54 41V32L78 27Z" fill="#6b6879"/><path d="M20 34 45 41M80 34 55 41" stroke="var(--ink)" stroke-width="4.500" stroke-linecap="round"/><path d="M45 52H55L50 58Z" fill="#c9787a" stroke="var(--ink)" stroke-width="2.500" stroke-linejoin="round"/><g id="mouth"><path d="M36 70C40 62 47 62 50 65 53 62 60 62 64 70" fill="none" stroke="var(--ink)" stroke-width="3.500" stroke-linecap="round"/><path class="open" d="M38 66C44 60 56 60 62 66 60 80 40 80 38 66Z" fill="#4a1220" stroke="var(--ink)" stroke-width="3.500"/></g></svg><p></p></aside>
+
+<div id="night"><i></i><i></i></div>
+<div id="intro" aria-live="polite"><div><b></b></div><small>Click or Space to skip</small></div>
+<div id="hud">
+  <div id="tl"><b id="score">0</b><span id="mult"></span><div id="hearts" aria-label="Hearts"></div></div>
+  <div id="gateway"><div class="dial"><svg id="needle" viewBox="-50 -50 100 100"><path d="M0-44 34-4H14V40H-14V-4H-34Z"/></svg></div><span id="gdist"></span></div>
+  <div id="gmark"><svg class="way" viewBox="-20 -20 40 40"><path d="M0-17 15 3H6V16H-6V3H-15Z"/></svg><svg class="lock" viewBox="-20 -20 40 40"><path class="sh" d="M-7-2V-8a7 7 0 0 1 14 0v6"/><path d="M-12-3H12V15H-12Z"/></svg><svg class="ring" viewBox="-20 -20 40 40"><circle r="13"/><path d="M0 26-7 18H7Z"/></svg><b></b></div>
+  <div id="tr"><b id="kmh">0</b><small>km/h</small><span id="pace" aria-label="Pace"></span><span id="alt"></span><button id="bPause" aria-label="Pause">II</button></div>
+  <div id="pops"></div><div id="big"><b></b><span></span></div>
+  <div id="boss"><span></span><i><b></b><u></u><u></u></i></div>
+  <div id="ret"></div>
+  <svg id="aim" viewBox="-30 -30 60 60"><circle class="o" r="24.500"/><circle class="m" r="24.500" pathLength="6" transform="rotate(-90)"/><circle r="12.500"/><path class="k" d="M0-31V-20M0 31V20M-31 0H-20M31 0H20"/><path d="M0-31V-20M0 31V20M-31 0H-20M31 0H20"/><circle class="d" r="2.500"/></svg>
+  <div id="bars"><div id="rowMagic"><span>Magic</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div id="rowShield"><span>Shield</span><div><i id="wardbar"></i></div></div><div id="rowBoost"><span>Boost</span><div><i id="boostbar"></i></div></div></div>
+  <canvas id="radar" width="520" height="520" aria-label="Mini map"></canvas>
+  <div id="hitdir"><svg viewBox="-60 -60 120 120"><path d="M0-44 40 18 0 4-40 18Z"/></svg><b id="hitword"></b></div>
+  <p id="tip"></p>
+</div>
+
+<div id="left"><div id="joy"><div id="knob"></div></div></div>
+<div id="right"><button id="bWard">Ward</button><button id="bTuck">Tuck</button><button id="bBoost">Boost</button><button id="bCast"><span>Cast</span></button></div>
+<div id="els"></div>
+
+<section id="panel"><div class="card"><h2></h2><p class="line"></p><dl id="stats"></dl><div class="btns"><button id="go"></button><button id="again">Start over</button><button id="toMoves">How to fight</button><button id="swap"></button><button id="snd">Sound on</button></div><div id="book"></div>
+<p class="keys"><kbd>Mouse</kbd> point where you want to fly <kbd>W</kbd> faster <kbd>S</kbd> slower <kbd>A</kbd><kbd>D</kbd> lean into a turn <kbd>Arrows</kbd> steer without a mouse, down climbs <b>Fly low</b> to fill the boost bar <kbd>Space</kbd> boost, free while low <b>Turn hard while low</b> to slide <kbd>Q</kbd><kbd>E</kbd> roll <kbd>C</kbd> tuck <kbd>1</kbd>-<kbd>4</kbd> element <kbd>Left click</kbd> or <kbd>Enter</kbd> attack <kbd>Right click</kbd> or <kbd>Shift</kbd> shield <kbd>Tab</kbd> how to fight</p></div></section>
+<div id="turn"><svg viewBox="0 0 100 100"><rect x="30" y="10" width="40" height="72" rx="7"/><path d="M14 62A42 42 0 0 0 50 94M50 94 40 86M50 94 41 101"/></svg><p>Turn your phone sideways to fly</p></div>
+<div id="load">Wetting the ink</div>
+<noscript>Broom Drift needs JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

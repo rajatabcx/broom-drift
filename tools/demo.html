@@ -5,7 +5,7 @@
 <script>
 // The game flies itself to each boss in turn. A click on a name plays that one, with sound.
 const g = document.querySelector('#g'), B = [...document.querySelectorAll('[data-w]')]; let m, b, w = 0, after = 0, auto = true, last = 0;
-const go = k => { w = k; auto = true; after = 0; B.forEach((q, i) => q.classList.toggle('on', i === k)); m.approach(b, k, 330); b.manual = false; };
+const go = k => { w = k; auto = true; after = 0; B.forEach((q, i) => q.classList.toggle('on', i === k)); m.approach(b, k, 780); b.manual = false; };
 const tick = t => { requestAnimationFrame(tick); const dt = Math.min(.1, (t - last) / 1000); last = t; if (!b || !auto) return; b.run.hearts = 5; if (b.mode === 'over') return go(w); if (b.mode === 'fly') { m.steer(b); if (b.boss && !b.boss.lurk) { after += dt; if (after > 5) go((w + 1) % 3); } } };
 g.onload = async () => { const W = g.contentWindow; for (let i = 0; i < 200 && !W.broom; i++) await new Promise(r => setTimeout(r, 50)); m = await W.eval("import('/tools/meet.js')"); b = W.broom; await new Promise(r => setTimeout(r, 700)); go(0); requestAnimationFrame(tick); };
 B.forEach((q, i) => q.onclick = () => { b.A.start(); go(i); }); document.querySelector('#me').onclick = () => { b.A.start(); go(w); auto = false; b.inp.bot = null; g.focus(); g.contentWindow.focus(); };
