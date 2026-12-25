@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { nextWorld, hitsNeeded, bossFor, bossHealth, bossFloor, LIVES, LULL, WIND, inNeed, throughGate, CREATURES } from '../src/rules.js'; import { MOVES } from '../src/moves.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { nextWorld, hitsNeeded, bossFor, bossHealth, bossFloor, LIVES, LULL, WIND, inNeed, throughGate, CREATURES, HEART_NEAR, heartPull } from '../src/rules.js'; import { MOVES } from '../src/moves.js';
 test('worlds only go forward, in a circle', () => { let w = 0; const seen = [0]; for (let i = 0; i < 6; i++) seen.push(w = nextWorld(w)); assert.deepEqual(seen, [0, 1, 2, 0, 1, 2, 0]); });
 test('hits needed: 1, 2, 3, then 4 when the first world comes round again', () => assert.deepEqual([0, 1, 2, 3, 4, 5].map(hitsNeeded), [1, 2, 3, 4, 5, 6]));
 test('a plain click is exactly one hit with every element', () => { for (const m of MOVES) { const e = m.tap[1]; assert.equal(e.length, 1); assert.equal(e[0].n, 1); assert.equal(e[0].d ?? 1, 1, m.tap[0]); } });
@@ -8,3 +8,4 @@ test('every world has at least two kinds of creature', () => { for (const c of C
 test('a boss has three lives, and one volley can only ever take one', () => { const max = bossHealth(0); assert.equal(LIVES, 3); assert.deepEqual([0, 1, 2].map(l => Math.round(bossFloor(max, l) / max * 3)), [2, 1, 0]); assert.equal(LULL.length, LIVES); for (let i = 1; i < LIVES; i++) assert.ok(LULL[i] < LULL[i - 1], 'angrier each life'); });
 test('every power is announced at least a second before it comes', () => { for (const w of [0, 1, 2]) assert.ok(WIND[bossFor(w)] >= 1); });
 test('the map starts to beat at two hearts', () => assert.deepEqual([5, 3, 2, 1].map(inNeed), [false, false, true, true]));
+test('a heart you pass closely catches you, even at full boost', () => { for (const v of [30, 60, 95]) { let gap = HEART_NEAR, held = 0, t = 0; while (gap > 5.2 && t < 3) { held += 1 / 60; t += 1 / 60; gap = (gap + v / 60) * (1 - heartPull(1 / 60, held)); } assert.ok(t < 1.5, v + ' m/s took ' + t); } });

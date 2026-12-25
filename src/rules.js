@@ -8,6 +8,8 @@ export const bossFloor = (max, life) => max * (LIVES - 1 - life) / LIVES; // one
 export const LULL = [8, 7, 6], OPEN = 5.5;                    // seconds of ordinary fighting before it uses its power, and how long it is worn out after
 export const WIND = { bramble: 1.2, crow: 1.1, wyrm: 1.7 };   // the warning. The wyrm's is longest: you have to turn round
 export const inNeed = hearts => hearts <= 2;                  // when the mini map starts to beat
+export const HEART_NEAR = 20;                              // metres. A near miss is enough: from here a heart flies to you
+export const heartPull = (dt, held) => 1 - Math.exp(-dt * (5 + 30 * held)); // share of the gap closed in one frame, stronger the longer it has hold, so even a boost can't outrun it
 export const CREATURES = [['pod', 'bee'], ['ninja', 'bat'], ['blot', 'moth']];
 export const throughGate = (before, after, off, r) => before * after <= 0 && before !== after && off < r; // either side counts
 

@@ -51,7 +51,7 @@ After the third world you come back to the first, and everything is tougher.
 - **Turn hard while low** and the broom slides round the corner by itself.
 - **Pick the right element.** The green arrow marks the one that hits double in this world. The red arrow marks the weak one.
 - **Watch your magic.** You have six shots, then you run dry. Magic comes back when you stop shooting, much faster down low, so attack, dive, and come back.
-- **Look for hearts.** Nobody hands them out. Every boss drops one, and three are hidden in each world: over water, on top of a rock and behind a rock. Down to two, and the mini map shows where they beat.
+- **Look for hearts.** Nobody hands them out. Every boss drops one, and three are hidden in each world: over water, on top of a rock and behind a rock. Pass close by and it flies to you. Down to two, and the mini map shows where they beat.
 
 ### Controls
 
