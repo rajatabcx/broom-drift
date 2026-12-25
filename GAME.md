@@ -94,7 +94,8 @@ Stand-ins until the Meshy models arrive: rider, broom, Biscuit, enemies, wyrm.
 Not built yet: loading GLB models, landmarks from WORLD_MODELS.md, ghost of your best run, online leaderboard.
 
 ## Online
-- **Name, description and preview image** are in the head of `index.html`. The image people see when the link is shared is `preview.jpg` (1200 x 630), made from the game by `tools/preview-image.js`, and so are the icons in `icons/`. `robots.txt` and `sitemap.xml` are for search engines. If the address ever changes, it is written in all three.
+- **Her hands** close round the stick in every pose (`grip` in `src/rider.js`); only a hand lifted to cast or balance lets go. Until 26 December they hung in the air in front of her, which nobody saw from behind.
+- **Name, description and preview image** are in the head of `index.html`. The image people see when the link is shared is `preview-2.jpg` (1200 x 630; give a new picture a new name, chat apps remember the old one), made from the game by `tools/preview-image.js`, and so are the icons in `icons/`. `robots.txt` and `sitemap.xml` are for search engines. If the address ever changes, it is written in all three.
 - Play: https://broom-drift.vercel.app
 - Every push to `main` goes live by itself. `.vercelignore` keeps the notes, tests, pictures and old versions off the site.
 
